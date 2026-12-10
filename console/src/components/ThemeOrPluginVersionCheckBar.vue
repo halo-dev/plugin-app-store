@@ -55,25 +55,28 @@ const detailModalVisible = ref(false);
           fill="currentColor"
         ></path>
       </svg>
-      <span class="as-truncate as-text-xs as-text-gray-500"> 更新中 </span>
+      <span class="as-truncate as-text-xs as-text-[var(--ui-color-foreground-muted)]"> 更新中 </span>
     </div>
     <div v-else class="as-inline-flex as-items-center as-gap-1">
-      <RiArrowUpCircleLine class="as-h-4 as-w-4 as-text-green-500" />
-      <div v-if="isSatisfies" class="as-truncate as-text-xs as-text-gray-500">
+      <RiArrowUpCircleLine class="as-h-4 as-w-4 as-text-[var(--ui-color-success)]" />
+      <div v-if="isSatisfies" class="as-truncate as-text-xs as-text-[var(--ui-color-foreground-muted)]">
         有新版本，<span
-          class="as-cursor-pointer as-text-gray-900 hover:as-text-gray-600"
+          class="as-cursor-pointer as-text-[var(--ui-color-foreground)] hover:as-text-[var(--ui-color-foreground-secondary)]"
           @click="detailModalVisible = true"
         >
           查看详情
         </span>
         或
-        <span class="as-cursor-pointer as-text-gray-900 hover:as-text-gray-600" @click="handleUpgrade()">
+        <span
+          class="as-cursor-pointer as-text-[var(--ui-color-foreground)] hover:as-text-[var(--ui-color-foreground-secondary)]"
+          @click="handleUpgrade()"
+        >
           立即更新
         </span>
       </div>
-      <div v-else class="as-truncate as-text-xs as-text-gray-500">
+      <div v-else class="as-truncate as-text-xs as-text-[var(--ui-color-foreground-muted)]">
         有新版本，<span
-          class="as-cursor-pointer as-text-gray-900 hover:as-text-gray-600"
+          class="as-cursor-pointer as-text-[var(--ui-color-foreground)] hover:as-text-[var(--ui-color-foreground-secondary)]"
           @click="detailModalVisible = true"
         >
           版本不兼容
